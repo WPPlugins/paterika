@@ -1,0 +1,75 @@
+/* Use the active theme's accent and type with Paterika's paper and ink. */
+:is(.paterika-section,.paterika-search,dialog.paterika-dialog) {
+    --pat-paper:#fbfaf5; --pat-ink:#262d25; --pat-muted:#615f53;
+    --pat-leaf:#37583f; --pat-line:#d5d9c9; --pat-spot:#9c652e;
+    background:var(--pat-paper); color:var(--pat-ink); text-align:start;
+    border:1px solid var(--pat-line); border-radius:12px; box-sizing:border-box;
+    font:normal 1rem/1.5 system-ui,sans-serif; padding:1.15rem;
+    overflow-wrap:anywhere; color-scheme:light;
+}
+a.paterika-ref { color:inherit; font:inherit; text-decoration:underline; text-underline-offset:.2em; text-decoration-color:#aa834c; }
+a.paterika-ref:hover { text-decoration-thickness:2px; }
+.paterika-section,.paterika-search { margin-block:1.4rem; }
+.paterika-section h3,dialog.paterika-dialog h2 {
+    color:var(--pat-leaf); margin:0 0 .75rem; font:bold 1.48rem/1.22 Gentium,Georgia,serif;
+}
+.paterika-section ul { padding-inline-start:1.35rem; margin-block:0; }
+.paterika-section li { padding-block:.17rem; }
+form.paterika-search { display:flex; flex-wrap:wrap; gap:.75rem; align-items:flex-end; }
+form.paterika-search label { display:grid; gap:.5rem; flex:1 1 13rem; min-width:0; margin:0; color:inherit; font-weight:600; }
+form.paterika-search input[type=search] {
+    border:1px solid var(--pat-line); padding:.65rem; min-width:0; width:100%;
+    font:400 1rem/1.4 system-ui,sans-serif; color:inherit; background:var(--pat-paper);
+    border-radius:.4rem; box-sizing:border-box;
+}
+form.paterika-search small { flex-basis:100%; color:var(--pat-muted); }
+form.paterika-search button,dialog.paterika-dialog .paterika-actions a:first-child {
+    border:0; border-radius:.4rem; padding:.7rem 1rem; text-decoration:none; cursor:pointer;
+    background:var(--pat-leaf); color:var(--pat-paper); font:600 1rem/1.4 system-ui,sans-serif;
+}
+dialog.paterika-dialog { position:fixed; inset:0; width:min(32rem,94vw); max-height:86vh; margin:auto; overflow:auto; padding:1.4rem; box-shadow:0 12px 48px #1114; }
+dialog.paterika-dialog[open] {
+    display:flex; flex-direction:column; max-height:88dvh;
+}
+dialog.paterika-dialog > :not(.paterika-body) { flex-shrink:0; }
+dialog.paterika-dialog .paterika-body {
+    min-height:0; overflow:auto; overscroll-behavior:contain; padding-inline-end:.35rem;
+}
+dialog.paterika-dialog::backdrop { background:#151c18a6; }
+dialog.paterika-dialog a { color:var(--pat-leaf); text-decoration:underline; text-underline-offset:.2em; }
+.paterika-top,.paterika-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.7rem; }
+.paterika-top { color:var(--pat-spot); letter-spacing:.08em; font-size:.86rem; font-weight:bold; }
+dialog.paterika-dialog button { border:0; background:transparent; color:var(--pat-ink); padding:0; font:1.6rem/1 system-ui; width:2.6rem; height:2.6rem; cursor:pointer; }
+.paterika-body strong { color:var(--pat-muted); font:600 .88rem/1.5 system-ui,sans-serif; }
+.paterika-body article { background:none; padding:1rem 0 0; margin:1rem 0; border-block-start:1px solid var(--pat-line); }
+.paterika-body article a { font:bold 1.06rem/1.4 Gentium,Georgia,serif; }
+.paterika-body article p { color:inherit; font:normal 1.05rem/1.45 Gentium,Georgia,serif; margin:.45rem 0 0; }
+dialog.paterika-dialog .paterika-actions {
+    border-block-start:1px solid var(--pat-line); padding-top:1rem;
+    justify-content:center; font-size:.88rem; text-align:center;
+}
+dialog.paterika-dialog .paterika-actions a:first-child {
+    display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+    flex:1 1 auto; min-width:0; box-sizing:border-box; max-width:100%;
+}
+dialog.paterika-dialog .paterika-total {
+    flex:none; white-space:nowrap;
+    padding:.12em .55em; border-radius:1em; background:var(--pat-paper); color:var(--pat-leaf);
+    font:700 .88rem/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+}
+dialog.paterika-dialog .paterika-actions a:focus-visible { outline:2px solid var(--pat-leaf); outline-offset:3px; }
+@media (max-width:34rem) {
+    dialog.paterika-dialog { padding:1rem; }
+    dialog.paterika-dialog .paterika-actions a:first-child { flex-basis:100%; padding-inline:.65rem; }
+}
+@media (max-height:28rem) {
+    dialog.paterika-dialog .paterika-body { min-height:5rem; }
+    dialog.paterika-dialog { padding-block:.6rem; }
+    dialog.paterika-dialog .paterika-actions { padding-top:.55rem; }
+}
+@media(prefers-color-scheme:dark) {
+    :is(.paterika-section,.paterika-search,dialog.paterika-dialog) {
+        --pat-paper:#1d2821; --pat-ink:#f6f1e4; --pat-muted:#cbcec0;
+        --pat-leaf:#c7debf; --pat-line:#516253; --pat-spot:#e5bf81; color-scheme:dark;
+    }
+}
